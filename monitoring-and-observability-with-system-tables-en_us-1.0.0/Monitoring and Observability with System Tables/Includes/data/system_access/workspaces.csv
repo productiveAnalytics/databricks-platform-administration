@@ -1,0 +1,5 @@
+account_id,workspace_id,workspace_name,workspace_url,create_time,status
+a1b2c3d4-e5f6-7890-abcd-ef1234567890,2001000000001,finance-workspace,https://dbc-finance-001.cloud.databricks.com,2025-09-01T09:00:00.000Z,RUNNING
+a1b2c3d4-e5f6-7890-abcd-ef1234567890,2001000000002,marketing-workspace,https://dbc-marketing-001.cloud.databricks.com,2025-09-01T09:30:00.000Z,RUNNING
+a1b2c3d4-e5f6-7890-abcd-ef1234567890,2001000000003,engineering-workspace,https://dbc-engineering-001.cloud.databricks.com,2025-09-01T10:00:00.000Z,RUNNING
+a1b2c3d4-e5f6-7890-abcd-ef1234567890,2001000000004,shared-services-workspace,https://dbc-shared-001.cloud.databricks.com,2025-09-01T10:30:00.000Z,RUNNING
