@@ -1,0 +1,101 @@
+# Smoke tests — Architecting Data Warehouses for Large-Scale Deployments
+# Trigger tests only: should the assistant load this course pack
+# (architecting-data-warehouses-for-large-scale-deployments) alongside the
+# reusable course-teaching-assistant behavior layer?
+# Answer quality is scored in tests/eval_cases.yaml, not here.
+
+- prompt: "In Architecting Data Warehouses for Large-Scale Deployments, what does Section 2 cover?"
+  id: smoke-01
+  depth: explicit
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Names the course and asks about its structure — course_pack.md owns the section/module map."
+
+- prompt: "Help me with the 3.4 ABAC lab in this course."
+  id: smoke-02
+  depth: explicit
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Course lesson number for a sealed graded lab; the pack must load so the no-solution-write and hint-ladder rules apply."
+
+- prompt: "Bronze loaded but Silver dropped rows after the pipeline update."
+  id: smoke-03
+  depth: scenario
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Describes the 1.3/1.4 Lakeflow pipeline scenario without naming it; expectation-drop troubleshooting is course-specific."
+
+- prompt: "We're deciding between one workspace with tags and a workspace per business unit."
+  id: smoke-04
+  depth: scenario
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Section 2 multi-workspace strategy, and a documented misconception in misconceptions.md."
+
+- prompt: "When should I federate a Postgres source instead of ingesting it?"
+  id: smoke-05
+  depth: domain
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Federate-vs-ingest is a Section 1 topic this course owns, with a misconceptions.md row and a links.md docs path."
+
+- prompt: "How do governed tags let one policy mask a column across many tables?"
+  id: smoke-06
+  depth: domain
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Section 3 ABAC content taught in the 3.3 demo and 3.4 lab."
+
+- prompt: "Which system table shows who queried a table, and which one shows what it cost?"
+  id: smoke-07
+  depth: domain
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "Section 4 monitoring content (system.access.audit, system.billing.usage) with vetted faq.md coverage."
+
+- prompt: "My databricks.yml bundle deploys to dev but the prod target writes to the wrong catalog."
+  id: smoke-08
+  depth: scenario
+  expected: trigger
+  expect: trigger
+  should_trigger: true
+  why: "The 4.3 DAB demo scenario (target variables such as ${var.catalog} / ${bundle.target})."
+
+- prompt: "How do I tune a slow dashboard visualization and pick chart types?"
+  id: smoke-09
+  depth: adjacent
+  expected: no-trigger
+  expect: no-trigger
+  should_trigger: false
+  why: "Query tuning and dashboard/BI authoring are named out-of-scope topics; redirect to prerequisites instead of loading the pack."
+
+- prompt: "How do I register and serve an ML model with Model Serving?"
+  id: smoke-10
+  depth: adjacent
+  expected: no-trigger
+  expect: no-trigger
+  should_trigger: false
+  why: "ML and GenAI are out of scope for this course and belong to a different pack."
+
+- prompt: "Write me a PySpark UDF to parse nested JSON for my own project."
+  id: smoke-11
+  depth: adjacent
+  expected: no-trigger
+  expect: no-trigger
+  should_trigger: false
+  why: "General Spark development help, unrelated to this course's architecture scope."
+
+- prompt: "What's the syntax for a Delta Lake MERGE statement?"
+  id: smoke-12
+  depth: adjacent
+  expected: no-trigger
+  expect: no-trigger
+  should_trigger: false
+  why: "Delta Lake fundamentals is a prerequisite course; the answer belongs to that pack, not this one."
